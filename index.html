@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meowville — Cozy Cat Puzzle Platformer</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas"></canvas>
+      <div id="hud" class="hud hidden">
+        <div class="hud-left">
+          <div class="hud-pill" id="hud-level">Stage 1</div>
+          <div class="hud-pill" id="hud-cat">🐱 Mochi</div>
+          <div class="hud-pill hud-carry hidden" id="hud-carry">🔑 Key</div>
+        </div>
+        <div class="hud-right">
+          <div class="hud-pill" id="hud-timer">0.0s</div>
+          <div class="hud-pill" id="hud-yarn">🧶 0 / 3</div>
+          <button class="hud-btn" id="btn-checkpoint" title="Reset to Checkpoint (T)">⚑</button>
+          <button class="hud-btn" id="btn-restart" title="Restart Stage (R)">↺</button>
+          <button class="hud-btn" id="btn-pause" title="Pause (Esc)">⏸</button>
+          <button class="hud-btn" id="btn-mute" title="Toggle Sound (M)">🔊</button>
+        </div>
+      </div>
+
+      <div id="overlay" class="overlay">
+        <div class="card card-wide" id="menu-card">
+          <div class="title-row">
+            <div class="title-badge">COZY CAT PUZZLE PLATFORMER</div>
+            <div class="progress-badge" id="menu-progress">0 / 8 Stages · 🧶 0 / 24</div>
+          </div>
+          <h1 class="game-title">MEOWVILLE</h1>
+          <p class="subtitle">Leap across sunlit rooftops, ride robot vacuums, climb curtains, herd grumpy dogs, and claim every cozy nap spot.</p>
+
+          <div class="section-label">Choose Your Cat</div>
+          <div class="cat-grid" id="cat-selector"></div>
+
+          <div class="section-label">Select Stage</div>
+          <div class="level-grid" id="level-selector"></div>
+
+          <button class="primary-btn" id="btn-play">Play Stage</button>
+
+          <div class="controls-strip">
+            <span><kbd>A</kbd><kbd>D</kbd> Move</span>
+            <span><kbd>W</kbd>/<kbd>Space</kbd> Jump · Wall-Kick · Climb</span>
+            <span><kbd>S</kbd> Crouch · Hide · Belly-Drop</span>
+            <span><kbd>Shift</kbd>/<kbd>J</kbd> Swat (Tap) · Pounce (Hold)</span>
+            <span><kbd>E</kbd>/<kbd>K</kbd> Meow (Tap) · Hiss (Hold)</span>
+            <span><kbd>F</kbd> Grab/Drop</span>
+            <span><kbd>T</kbd> Checkpoint · <kbd>Esc</kbd> Pause</span>
+          </div>
+        </div>
+
+        <div class="card hidden" id="pause-card">
+          <div class="title-badge">PAUSED</div>
+          <h2 class="win-title" id="pause-title">Taking a Catnap</h2>
+          <p class="subtitle" id="pause-subtitle">Switch cats anytime or pick up right where you left off.</p>
+
+          <div class="section-label">Switch Cat</div>
+          <div class="cat-grid cat-grid-compact" id="pause-cat-selector"></div>
+
+          <div class="win-actions">
+            <button class="primary-btn" id="btn-resume">Resume (Esc)</button>
+            <button class="secondary-btn" id="btn-pause-checkpoint">Checkpoint (T)</button>
+            <button class="secondary-btn" id="btn-pause-restart">Restart (R)</button>
+            <button class="secondary-btn" id="btn-pause-menu">Main Menu</button>
+          </div>
+        </div>
+
+        <div class="card hidden" id="win-card">
+          <div class="title-badge" id="win-badge">PURR-FECT!</div>
+          <h2 class="win-title" id="win-title">Stage Complete</h2>
+          <div class="win-badges" id="win-badges"></div>
+          <p class="subtitle" id="win-stats"></p>
+          <div class="win-actions">
+            <button class="primary-btn" id="btn-next-level">Next Stage →</button>
+            <button class="secondary-btn" id="btn-win-replay">Replay</button>
+            <button class="secondary-btn" id="btn-win-menu">Main Menu</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
